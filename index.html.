@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Féli AI</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #090910;
+  color: white;
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 0 25px;
+  border-bottom: 1px solid #292633;
+}
+
+.logo {
+  background: #302044;
+  color: #bd91ff;
+  padding: 15px;
+  border-radius: 18px;
+  font-size: 28px;
+}
+
+h1 {
+  color: #bd91ff;
+  font-size: 25px;
+}
+
+header p, .muted {
+  color: #aaa6b4;
+  margin-top: 5px;
+}
+
+.online {
+  margin-left: auto;
+  color: #68e6a1;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 25px 0;
+}
+
+.card {
+  background: #17151f;
+  border: 1px solid #37313f;
+  border-radius: 20px;
+  padding: 22px;
+}
+
+.card .emoji {
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+.card h2 {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.conversation {
+  margin-top: 25px;
+}
+
+.messages {
+  margin: 20px 0;
+  min-height: 100px;
+}
+
+.message {
+  padding: 15px;
+  background: #211e2b;
+  border-radius: 15px;
+  margin: 12px 0;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.user {
+  background: #39254f;
+  margin-left: 30px;
+}
+
+.input-area {
+  display: flex;
+  gap: 10px;
+}
+
+input {
+  width: 100%;
+  min-width: 0;
+  padding: 17px;
+  border-radius: 15px;
+  border: 1px solid #45404f;
+  background: #211e2b;
+  color: white;
+  font-size: 16px;
+}
+
+button {
+  background: #bd91ff;
+  color: #140d20;
+  border: none;
+  border-radius: 15px;
+  padding: 15px 20px;
+  font-size: 17px;
+  font-weight: bold;
+}
+
+button:active {
+  opacity: 0.7;
+}
+
+.image-section {
+  margin-top: 30px;
+  line-height: 1.7;
+}
+
+.image-section input {
+  margin: 15px 0;
+}
+
+footer {
+  text-align: center;
+  color: #888;
+  margin: 35px 0 15px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">✦</div>
+  <div>
+    <h1>Féli AI</h1>
+    <p>Ton assistant intelligent</p>
+  </div>
+  <span class="online">● En ligne</span>
+</header>
+
+<div class="features">
+  <div class="card">
+    <div class="emoji">📚</div>
+    <h2>Apprendre</h2>
+    <p class="muted">Réviser et comprendre</p>
+  </div>
+
+  <div class="card">
+    <div class="emoji">🧠</div>
+    <h2>Résoudre</h2>
+    <p class="muted">Réfléchir ensemble</p>
+  </div>
+</div>
+
+<div class="card conversation">
+  <h2>Conversation</h2>
+  <div class="messages" id="messages">
+    <div class="message">
+      Bonjour ! Je suis Féli AI.
+      Comment puis-je t'aider aujourd'hui ?
+    </div>
+  </div>
+
+  <div class="input-area">
+    <input id="question" placeholder="Écris ton message...">
+    <button onclick="sendMessage()">➤</button>
+  </div>
+</div>
+
+<div class="card image-section">
+  <h2>🎨 Créer une image</h2>
+  <p class="muted">
+    Décris l'image que tu souhaites générer.
+  </p>
+  <input id="imagePrompt" placeholder="Décris ton image...">
+  <button onclick="prepareImage()">Préparer</button>
+  <p id="imageStatus" class="muted"></p>
+</div>
+
+<footer>
+  © 2026 Féli AI — Ton intelligence artificielle
+</footer>
+
+<script>
+function sendMessage() {
+  const input = document.getElementById("question");
+  const messages = document.getElementById("messages");
+  const question = input.value.trim();
+
+  if (!question) return;
+
+  const userMessage = document.createElement("div");
+  userMessage.className = "message user";
+  userMessage.textContent = question;
+  messages.appendChild(userMessage);
+
+  const reply = document.createElement("div");
+  reply.className = "message";
+  reply.textContent =
+    "Merci pour ton message ! Le moteur d'intelligence artificielle doit encore être connecté pour te répondre.";
+  messages.appendChild(reply);
+
+  input.value = "";
+}
+
+function prepareImage() {
+  const prompt = document.getElementById("imagePrompt").value.trim();
+
+  document.getElementById("imageStatus").textContent =
+    prompt ? "Description enregistrée. Le service de génération d'images reste à connecter." :
+    "Décris d'abord ton image.";
+}
+</script>
+
+</body>
+</html>
